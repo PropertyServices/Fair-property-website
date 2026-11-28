@@ -1,66 +1,140 @@
 /* ==========================================================================
    Fair Property Services Ltd
-   Navigation, price estimator, contact form
+   Pest Control Dropdown, Price Display & Contact Form
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  /* ----------------------------------------------------------------------
-     Settings: edit these to match your business
-     ---------------------------------------------------------------------- */
   var CONFIG = {
-    locale: "en-GB",
-    currency: "GBP",
     contactEmail: "fairpropertyservices@gmail.com",
-
-    // Optional. Paste a form service URL (for example a Formspree endpoint)
-    // to send messages directly. If empty, the form opens the visitor's
-    // email app with the message filled in.
-    formEndpoint: "",
-
-    // Estimate range around the calculated price
-    spreadLow: 0.9,
-    spreadHigh: 1.15
+    formEndpoint: ""
   };
 
-  // Rates used by the price estimator. Keep them in line with the
-  // "from" prices shown in the Services section of index.html.
-  var SERVICES = {
-    painting:   { unit: ["room", "rooms"],       rate: 180, min: 180, qtyMin: 1,  qtyMax: 10,  step: 1,   qty: 3,  note: "Labour and standard paint. Ceilings and trim may vary." },
-    pest:       { unit: ["treatment", "treatments"], rate: 70, min: 70,  qtyMin: 1,  qtyMax: 5,   step: 1,   qty: 1,  note: "Includes a follow-up visit if needed." },
-    heating:    { unit: ["hour", "hours"],       rate: 65,  min: 65,  qtyMin: 1,  qtyMax: 16,  step: 0.5, qty: 2,  note: "Parts are billed separately at cost." },
-    plumbing:   { unit: ["hour", "hours"],       rate: 60,  min: 60,  qtyMin: 1,  qtyMax: 16,  step: 0.5, qty: 2,  note: "Parts are billed separately at cost." },
-    gassafety:  { unit: ["check", "checks"],     rate: 65,  min: 65,  qtyMin: 1,  qtyMax: 10,  step: 1,   qty: 1,  note: "Carried out by a Gas Safe registered engineer." },
-    boiler:     { unit: ["hour", "hours"],       rate: 90,  min: 90,  qtyMin: 1,  qtyMax: 16,  step: 0.5, qty: 2,  note: "New installations are quoted after a home visit." }
+  var PEST_SERVICES = {
+    "bedbug-inspection": {
+      title: "Bedbug Inspection only",
+      price: "£65.00",
+      visits: "Single visit",
+      treatment: "Inspection only",
+      proofing: "Proofing: NA",
+      note: "Single visit inspection for bedbugs.",
+      formValue: "Pest control — Bedbug Inspection only (£65.00)"
+    },
+    "bedbug-single": {
+      title: "Bedbug, Single Room",
+      price: "£200.00",
+      visits: "Up to 2 visits",
+      treatment: "Chemical",
+      proofing: "Proofing: NA",
+      note: "Bedbug treatment for a single room (up to 2 visits, Chemical).",
+      formValue: "Pest control — Bedbug, Single Room (£200.00)"
+    },
+    "bedbug-two": {
+      title: "Bedbug, Two Bedrooms",
+      price: "£300.00",
+      visits: "Up to 2 visits",
+      treatment: "Chemical",
+      proofing: "Proofing: NA",
+      note: "Bedbug treatment for two bedrooms (up to 2 visits, Chemical).",
+      formValue: "Pest control — Bedbug, Two Bedrooms (£300.00)"
+    },
+    "bedbug-full": {
+      title: "Bedbug, Full Property",
+      price: "£380.00",
+      visits: "Up to 2 visits",
+      treatment: "Chemical",
+      proofing: "Proofing: NA",
+      note: "Bedbug treatment for a full property (up to 2 visits, Chemical).",
+      formValue: "Pest control — Bedbug, Full Property (£380.00)"
+    },
+    "rat": {
+      title: "Rat",
+      price: "£190.00",
+      visits: "Up to 2 visits",
+      treatment: "Chemical",
+      proofing: "Proofing: Assessment required",
+      note: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
+      formValue: "Pest control — Rat (£190.00)"
+    },
+    "mouse": {
+      title: "Mouse",
+      price: "£180.00",
+      visits: "Up to 2 visits",
+      treatment: "Chemical",
+      proofing: "Proofing: Assessment required",
+      note: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
+      formValue: "Pest control — Mouse (£180.00)"
+    },
+    "wasp": {
+      title: "Wasp",
+      price: "£100.00",
+      visits: "Single visit",
+      treatment: "Chemical",
+      proofing: "",
+      note: "Single visit wasp treatment (Chemical).",
+      formValue: "Pest control — Wasp (£100.00)"
+    },
+    "wasp-plus": {
+      title: "Wasp treatment plus(Nest removal accessible ground floor or easy access)",
+      price: "£140",
+      visits: "Single Visit",
+      treatment: "Nest removal (accessible ground floor or easy access)",
+      proofing: "",
+      note: "Single Visit wasp treatment plus including nest removal where ground floor or easy access applies.",
+      formValue: "Pest control — Wasp treatment plus(Nest removal accessible ground floor or easy access) (£140)"
+    },
+    "cockroaches": {
+      title: "Cockroaches",
+      price: "£160.00",
+      visits: "Up to 2 visits",
+      treatment: "Chemical",
+      proofing: "",
+      note: "Cockroach treatment (up to 2 visits, Chemical).",
+      formValue: "Pest control — Cockroaches (£160.00)"
+    },
+    "moth-single": {
+      title: "Moth Single Room",
+      price: "£110.00",
+      visits: "Up to 2 visit",
+      treatment: "Hybride",
+      proofing: "",
+      note: "Moth treatment for a single room (up to 2 visit, Hybride).",
+      formValue: "Pest control — Moth Single Room (£110.00)"
+    },
+    "moth-full": {
+      title: "Moth full property",
+      price: "£210.00",
+      visits: "Up to 2 visits",
+      treatment: "Hybride",
+      proofing: "",
+      note: "Moth treatment for a full property (up to 2 visits, Hybride).",
+      formValue: "Pest control — Moth full property (£210.00)"
+    },
+    "bird-dropping": {
+      title: "Bird dropping removal",
+      price: "£120.00",
+      visits: "Single visit",
+      treatment: "NA",
+      proofing: "",
+      note: "Single visit bird dropping removal.",
+      formValue: "Pest control — Bird dropping removal (£120.00)"
+    }
   };
 
-  var SERVICE_LABELS = {
-    painting: "Painting and decorating",
-    pest: "Pest control",
-    heating: "Heating",
-    plumbing: "Plumbing",
-    gassafety: "Gas safety check",
-    boiler: "Boiler installation and repair"
-  };
+  function $(selector, root) {
+    return (root || document).querySelector(selector);
+  }
 
-  var money = new Intl.NumberFormat(CONFIG.locale, {
-    style: "currency",
-    currency: CONFIG.currency,
-    maximumFractionDigits: 0
-  });
+  function $$(selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  }
 
-  function $(selector, root) { return (root || document).querySelector(selector); }
-
-  /* ----------------------------------------------------------------------
-     Footer year
-     ---------------------------------------------------------------------- */
+  /* Footer year */
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ----------------------------------------------------------------------
-     Header: border appears once the page scrolls
-     ---------------------------------------------------------------------- */
+  /* Header scroll border */
   var header = $(".site-header");
   function onScroll() {
     if (header) header.classList.toggle("is-stuck", window.scrollY > 8);
@@ -68,9 +142,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ----------------------------------------------------------------------
-     Mobile navigation
-     ---------------------------------------------------------------------- */
+  /* Mobile navigation */
   var toggle = $(".nav-toggle");
   var nav = $("#site-nav");
 
@@ -89,126 +161,129 @@
     nav.addEventListener("click", function (event) {
       if (event.target.closest("a")) setNav(false);
     });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setNav(false);
-        toggle.focus();
-      }
-    });
-
-    // Reset when the layout switches to desktop
-    window.matchMedia("(min-width: 860px)").addEventListener("change", function (e) {
-      if (e.matches) setNav(false);
-    });
   }
 
-  /* ----------------------------------------------------------------------
-     Price estimator
-     ---------------------------------------------------------------------- */
-  var estService = $("#est-service");
-  var estQty = $("#est-qty");
-  var estQtyOut = $("#est-qty-out");
-  var estPrice = $("#est-price");
-  var estNote = $("#est-note");
+  /* Pest Dropdown & Price Display */
+  var dropdownBtn = $("#pest-dropdown-toggle");
+  var dropdownMenu = $("#pest-dropdown-menu");
+  var optionButtons = $$(".pest-option");
+  var selectedNameEl = $("#pest-selected-name");
+  var selectedPriceEl = $("#pest-selected-price");
+  var selectedMetaEl = $("#pest-selected-meta");
+  var selectedNoteEl = $("#pest-selected-note");
+  var bookBtn = $("#pest-book-btn");
+  var estSelect = $("#est-pest");
+  var estPriceEl = $("#est-price");
+  var estNoteEl = $("#est-note");
   var estCta = $("#est-cta");
 
-  var lastEstimate = "";
+  var activePestKey = "";
 
-  function formatQty(service, qty) {
-    var unit = qty === 1 ? service.unit[0] : service.unit[1];
-    return qty + " " + unit;
+  function setDropdownOpen(isOpen) {
+    if (!dropdownBtn || !dropdownMenu) return;
+    dropdownMenu.hidden = !isOpen;
+    dropdownBtn.setAttribute("aria-expanded", String(isOpen));
   }
 
-  function roundTo5(n) { return Math.round(n / 5) * 5; }
+  function applyPestSelection(key, closeMenu) {
+    var item = PEST_SERVICES[key];
+    if (!item) return;
 
-  function updateEstimate() {
-    var service = SERVICES[estService.value];
-    if (!service) return;
+    activePestKey = key;
 
-    var qty = parseFloat(estQty.value);
-    var total = Math.max(service.min, service.rate * qty);
-    var low = roundTo5(total * CONFIG.spreadLow);
-    var high = roundTo5(total * CONFIG.spreadHigh);
+    if (dropdownBtn) {
+      dropdownBtn.textContent = item.title + " ▾";
+    }
 
-    estQtyOut.textContent = formatQty(service, qty);
-    estQtyOut.setAttribute("value", estQtyOut.textContent);
-    estPrice.textContent = money.format(low) + " to " + money.format(high);
-    estNote.textContent = service.note;
+    optionButtons.forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-pest-key") === key);
+    });
 
-    lastEstimate =
-      SERVICE_LABELS[estService.value] + ", " + formatQty(service, qty) +
-      ". Rough estimate from the website: " + estPrice.textContent + ".";
-  }
+    if (selectedNameEl) selectedNameEl.textContent = item.title;
+    if (selectedPriceEl) selectedPriceEl.textContent = item.price;
+    if (selectedMetaEl) {
+      var parts = [item.visits];
+      if (item.treatment) parts.push(item.treatment);
+      if (item.proofing) parts.push(item.proofing);
+      selectedMetaEl.textContent = parts.join(" · ");
+    }
+    if (selectedNoteEl) selectedNoteEl.textContent = item.note;
 
-  function loadService() {
-    var service = SERVICES[estService.value];
-    if (!service) return;
-    estQty.min = service.qtyMin;
-    estQty.max = service.qtyMax;
-    estQty.step = service.step;
-    estQty.value = service.qty;
-    updateEstimate();
-  }
+    if (estSelect && estSelect.value !== key) estSelect.value = key;
+    if (estPriceEl) estPriceEl.textContent = item.price;
+    if (estNoteEl) estNoteEl.textContent = item.visits + (item.treatment ? " · " + item.treatment : "") + " — " + item.note;
 
-  if (estService && estQty) {
-    estService.addEventListener("change", loadService);
-    estQty.addEventListener("input", updateEstimate);
-    $("#estimator").addEventListener("submit", function (e) { e.preventDefault(); });
-    loadService();
-
-    // Carry the estimate into the contact form
-    if (estCta) {
-      estCta.addEventListener("click", function () {
-        var contactService = $("#c-service");
-        var message = $("#c-message");
-        if (contactService) contactService.value = SERVICE_LABELS[estService.value] || "";
-        if (message && !message.value.trim()) message.value = lastEstimate + "\n\n";
-      });
+    if (closeMenu) {
+      setDropdownOpen(false);
     }
   }
 
-  /* ----------------------------------------------------------------------
-     Pest control card selection -> prefill contact form
-     ---------------------------------------------------------------------- */
-  var pestCards = document.querySelectorAll(".pest-card");
-  if (pestCards.length) {
-    pestCards.forEach(function (card) {
-      card.addEventListener("click", function () {
-        var selection = card.getAttribute("data-pest") || "";
-        var contactService = $("#c-service");
-        var message = $("#c-message");
-        var contactSection = $("#contact");
+  function prefillContactForm(key) {
+    var item = PEST_SERVICES[key];
+    if (!item) return;
 
-        pestCards.forEach(function (c) {
-          c.classList.toggle("is-selected", c === card);
-        });
+    var contactService = $("#c-service");
+    var message = $("#c-message");
 
-        if (contactService) {
-          contactService.value = "Pest control";
-        }
+    if (contactService) {
+      contactService.value = item.formValue;
+    }
 
-        if (message && selection) {
-          var prefix = "Pest control selection: " + selection + "\n\n";
-          if (!message.value.trim()) {
-            message.value = prefix;
-          } else if (message.value.indexOf("Pest control selection:") === 0) {
-            message.value = message.value.replace(/^Pest control selection:[^\n]*(\n\n)?/, prefix);
-          } else {
-            message.value = prefix + message.value;
-          }
-        }
+    if (message) {
+      var summaryLine = "Selected pest service: " + item.title + " (" + item.price + ", " + item.visits + ").";
+      if (!message.value.trim()) {
+        message.value = summaryLine + "\n\n";
+      } else if (message.value.indexOf("Selected pest service:") === 0) {
+        message.value = message.value.replace(/^Selected pest service:[^\n]*(\n\n)?/, summaryLine + "\n\n");
+      } else {
+        message.value = summaryLine + "\n\n" + message.value;
+      }
+    }
+  }
 
-        if (contactSection) {
-          contactSection.scrollIntoView({ behavior: "smooth" });
-        }
-      });
+  if (dropdownBtn && dropdownMenu) {
+    dropdownBtn.addEventListener("click", function () {
+      var expanded = dropdownBtn.getAttribute("aria-expanded") === "true";
+      setDropdownOpen(!expanded);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".pest-picker__controls")) {
+        setDropdownOpen(false);
+      }
     });
   }
 
-  /* ----------------------------------------------------------------------
-     Contact form
-     ---------------------------------------------------------------------- */
+  optionButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-pest-key");
+      applyPestSelection(key, true);
+      prefillContactForm(key);
+    });
+  });
+
+  if (bookBtn) {
+    bookBtn.addEventListener("click", function () {
+      if (activePestKey) {
+        prefillContactForm(activePestKey);
+      }
+    });
+  }
+
+  if (estSelect) {
+    estSelect.addEventListener("change", function () {
+      applyPestSelection(estSelect.value, false);
+    });
+    applyPestSelection(estSelect.value, false);
+  }
+
+  if (estCta && estSelect) {
+    estCta.addEventListener("click", function () {
+      prefillContactForm(estSelect.value);
+    });
+  }
+
+  /* Contact form */
   var form = $("#contact-form");
   var status = $("#form-status");
 
@@ -230,8 +305,6 @@
       }
 
       var data = new FormData(form);
-
-      // Honeypot: real visitors never fill this in
       if (data.get("website")) return;
 
       var name = String(data.get("name") || "").trim();
@@ -240,32 +313,7 @@
       var service = String(data.get("service") || "").trim();
       var message = String(data.get("message") || "").trim();
 
-      if (CONFIG.formEndpoint) {
-        var submitButton = form.querySelector("button[type='submit']");
-        submitButton.disabled = true;
-        setStatus("Sending your message…", null);
-
-        fetch(CONFIG.formEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({ name: name, email: email, phone: phone, service: service, message: message })
-        })
-          .then(function (response) {
-            if (!response.ok) throw new Error("Request failed");
-            form.reset();
-            setStatus("Thank you. We’ll reply within one working day.", "success");
-          })
-          .catch(function () {
-            setStatus("The message didn’t send. Please try again, or email " + CONFIG.contactEmail + ".", "error");
-          })
-          .finally(function () {
-            submitButton.disabled = false;
-          });
-        return;
-      }
-
-      // Fallback: open the visitor's email app with the message prepared
-      var subject = "Quote request: " + service;
+      var subject = "Pest control quote request: " + service;
       var body =
         message + "\n\n" +
         "Name: " + name + "\n" +
@@ -277,7 +325,7 @@
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
 
-      setStatus("Your email app should open with the message ready to send. If it doesn’t, email us at " + CONFIG.contactEmail + ".", "success");
+      setStatus("Your email app should open with your pest control request ready.", "success");
     });
   }
 })();
