@@ -169,6 +169,44 @@
   }
 
   /* ----------------------------------------------------------------------
+     Pest control card selection -> prefill contact form
+     ---------------------------------------------------------------------- */
+  var pestCards = document.querySelectorAll(".pest-card");
+  if (pestCards.length) {
+    pestCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        var selection = card.getAttribute("data-pest") || "";
+        var contactService = $("#c-service");
+        var message = $("#c-message");
+        var contactSection = $("#contact");
+
+        pestCards.forEach(function (c) {
+          c.classList.toggle("is-selected", c === card);
+        });
+
+        if (contactService) {
+          contactService.value = "Pest control";
+        }
+
+        if (message && selection) {
+          var prefix = "Pest control selection: " + selection + "\n\n";
+          if (!message.value.trim()) {
+            message.value = prefix;
+          } else if (message.value.indexOf("Pest control selection:") === 0) {
+            message.value = message.value.replace(/^Pest control selection:[^\n]*(\n\n)?/, prefix);
+          } else {
+            message.value = prefix + message.value;
+          }
+        }
+
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------------------
      Contact form
      ---------------------------------------------------------------------- */
   var form = $("#contact-form");
