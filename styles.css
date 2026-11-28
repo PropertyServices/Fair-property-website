@@ -1,6 +1,6 @@
 /* ==========================================================================
    Fair Property Services Ltd
-   Pest Control Layout, Typography & Interactive Dropdown
+   Pest Control Layout, Services Dropdown & Price Table
    ========================================================================== */
 
 :root {
@@ -336,7 +336,7 @@ p {
 }
 
 .section__head {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .section__head p {
@@ -344,25 +344,20 @@ p {
   color: var(--ink-soft);
 }
 
-/* Pest Dropdown & Price Display */
-.pest-picker {
-  display: grid;
-  grid-template-columns: minmax(260px, 380px) 1fr;
-  gap: 28px;
-  align-items: start;
-}
-
-.pest-picker__controls {
+/* Services Dropdown & Price Table */
+.services-dropdown-wrap {
   position: relative;
+  max-width: 440px;
 }
 
-.pest-dropdown-btn {
-  width: 100%;
+.services-trigger-btn {
+  min-width: 210px;
   justify-content: space-between;
-  padding: 14px 20px;
+  padding: 13px 22px;
+  font-size: 1rem;
 }
 
-.pest-dropdown-menu {
+.services-pest-list {
   margin-top: 10px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -371,67 +366,81 @@ p {
   box-shadow: 0 14px 32px rgba(19, 34, 28, 0.1);
   display: grid;
   gap: 4px;
-  max-height: 360px;
-  overflow-y: auto;
 }
 
-.pest-option {
+.pest-service-item {
   width: 100%;
   text-align: left;
   background: transparent;
   border: 0;
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 10px 14px;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: var(--ink);
   cursor: pointer;
 }
 
-.pest-option:hover,
-.pest-option.is-active {
+.pest-service-item:hover,
+.pest-service-item.is-selected {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
 }
 
-.pest-detail-card {
+.price-table-panel {
+  margin-top: 28px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 26px;
+  padding: 24px;
+  box-shadow: 0 10px 26px rgba(19, 34, 28, 0.05);
 }
 
-.pest-detail-card__eyebrow {
+.price-table-panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.price-table-panel__eyebrow {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.78rem;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
-.pest-detail-card__price {
-  margin-top: 10px;
-  font-family: "Bricolage Grotesque", Georgia, serif;
-  font-size: 1.85rem;
+.table-scroll {
+  overflow-x: auto;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 720px;
+}
+
+.price-table th,
+.price-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.price-table thead th {
+  background: var(--mist);
   font-weight: 700;
   color: var(--ink);
 }
 
-.pest-detail-card__meta {
-  margin-top: 8px;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-.pest-detail-card__note {
-  margin-top: 8px;
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-}
-
-.pest-detail-card__cta {
-  margin-top: 18px;
+.price-table tbody tr.is-highlighted {
+  background: var(--accent-soft);
 }
 
 /* Steps & Promises */
@@ -713,7 +722,6 @@ textarea:focus {
   }
 
   .hero__grid,
-  .pest-picker,
   .estimate,
   .contact,
   .steps {

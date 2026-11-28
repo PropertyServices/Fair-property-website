@@ -1,6 +1,6 @@
 /* ==========================================================================
    Fair Property Services Ltd
-   Pest Control Dropdown, Price Display & Contact Form
+   Services Dropdown, Full Pest Price Table & Contact Form
    ========================================================================== */
 
 (function () {
@@ -16,8 +16,8 @@
       title: "Bedbug Inspection only",
       price: "£65.00",
       visits: "Single visit",
-      treatment: "Inspection only",
-      proofing: "Proofing: NA",
+      treatment: "",
+      proofing: "NA",
       note: "Single visit inspection for bedbugs.",
       formValue: "Pest control — Bedbug Inspection only (£65.00)"
     },
@@ -26,7 +26,7 @@
       price: "£200.00",
       visits: "Up to 2 visits",
       treatment: "Chemical",
-      proofing: "Proofing: NA",
+      proofing: "NA",
       note: "Bedbug treatment for a single room (up to 2 visits, Chemical).",
       formValue: "Pest control — Bedbug, Single Room (£200.00)"
     },
@@ -35,7 +35,7 @@
       price: "£300.00",
       visits: "Up to 2 visits",
       treatment: "Chemical",
-      proofing: "Proofing: NA",
+      proofing: "NA",
       note: "Bedbug treatment for two bedrooms (up to 2 visits, Chemical).",
       formValue: "Pest control — Bedbug, Two Bedrooms (£300.00)"
     },
@@ -44,7 +44,7 @@
       price: "£380.00",
       visits: "Up to 2 visits",
       treatment: "Chemical",
-      proofing: "Proofing: NA",
+      proofing: "NA",
       note: "Bedbug treatment for a full property (up to 2 visits, Chemical).",
       formValue: "Pest control — Bedbug, Full Property (£380.00)"
     },
@@ -53,7 +53,7 @@
       price: "£190.00",
       visits: "Up to 2 visits",
       treatment: "Chemical",
-      proofing: "Proofing: Assessment required",
+      proofing: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
       note: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
       formValue: "Pest control — Rat (£190.00)"
     },
@@ -62,7 +62,7 @@
       price: "£180.00",
       visits: "Up to 2 visits",
       treatment: "Chemical",
-      proofing: "Proofing: Assessment required",
+      proofing: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
       note: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
       formValue: "Pest control — Mouse (£180.00)"
     },
@@ -79,9 +79,9 @@
       title: "Wasp treatment plus(Nest removal accessible ground floor or easy access)",
       price: "£140",
       visits: "Single Visit",
-      treatment: "Nest removal (accessible ground floor or easy access)",
+      treatment: "",
       proofing: "",
-      note: "Single Visit wasp treatment plus including nest removal where ground floor or easy access applies.",
+      note: "Single Visit wasp treatment plus (Nest removal accessible ground floor or easy access).",
       formValue: "Pest control — Wasp treatment plus(Nest removal accessible ground floor or easy access) (£140)"
     },
     "cockroaches": {
@@ -163,59 +163,23 @@
     });
   }
 
-  /* Pest Dropdown & Price Display */
-  var dropdownBtn = $("#pest-dropdown-toggle");
-  var dropdownMenu = $("#pest-dropdown-menu");
-  var optionButtons = $$(".pest-option");
-  var selectedNameEl = $("#pest-selected-name");
-  var selectedPriceEl = $("#pest-selected-price");
-  var selectedMetaEl = $("#pest-selected-meta");
-  var selectedNoteEl = $("#pest-selected-note");
-  var bookBtn = $("#pest-book-btn");
+  /* Services Dropdown -> Open Full Price Table */
+  var servicesBtn = $("#services-dropdown-btn");
+  var servicesList = $("#services-pest-list");
+  var pestItems = $$(".pest-service-item");
+  var priceTablePanel = $("#pest-price-table-panel");
+  var selectedHeading = $("#selected-pest-heading");
+  var tableRows = $$("#pest-price-table tbody tr");
+  var selectBtns = $$(".row-select-btn");
   var estSelect = $("#est-pest");
   var estPriceEl = $("#est-price");
   var estNoteEl = $("#est-note");
   var estCta = $("#est-cta");
 
-  var activePestKey = "";
-
-  function setDropdownOpen(isOpen) {
-    if (!dropdownBtn || !dropdownMenu) return;
-    dropdownMenu.hidden = !isOpen;
-    dropdownBtn.setAttribute("aria-expanded", String(isOpen));
-  }
-
-  function applyPestSelection(key, closeMenu) {
-    var item = PEST_SERVICES[key];
-    if (!item) return;
-
-    activePestKey = key;
-
-    if (dropdownBtn) {
-      dropdownBtn.textContent = item.title + " ▾";
-    }
-
-    optionButtons.forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-pest-key") === key);
-    });
-
-    if (selectedNameEl) selectedNameEl.textContent = item.title;
-    if (selectedPriceEl) selectedPriceEl.textContent = item.price;
-    if (selectedMetaEl) {
-      var parts = [item.visits];
-      if (item.treatment) parts.push(item.treatment);
-      if (item.proofing) parts.push(item.proofing);
-      selectedMetaEl.textContent = parts.join(" · ");
-    }
-    if (selectedNoteEl) selectedNoteEl.textContent = item.note;
-
-    if (estSelect && estSelect.value !== key) estSelect.value = key;
-    if (estPriceEl) estPriceEl.textContent = item.price;
-    if (estNoteEl) estNoteEl.textContent = item.visits + (item.treatment ? " · " + item.treatment : "") + " — " + item.note;
-
-    if (closeMenu) {
-      setDropdownOpen(false);
-    }
+  function setServicesDropdownOpen(open) {
+    if (!servicesBtn || !servicesList) return;
+    servicesList.hidden = !open;
+    servicesBtn.setAttribute("aria-expanded", String(open));
   }
 
   function prefillContactForm(key) {
@@ -230,51 +194,90 @@
     }
 
     if (message) {
-      var summaryLine = "Selected pest service: " + item.title + " (" + item.price + ", " + item.visits + ").";
+      var line = "Selected pest service: " + item.title + " — " + item.price + " (" + item.visits + ").";
       if (!message.value.trim()) {
-        message.value = summaryLine + "\n\n";
+        message.value = line + "\n\n";
       } else if (message.value.indexOf("Selected pest service:") === 0) {
-        message.value = message.value.replace(/^Selected pest service:[^\n]*(\n\n)?/, summaryLine + "\n\n");
+        message.value = message.value.replace(/^Selected pest service:[^\n]*(\n\n)?/, line + "\n\n");
       } else {
-        message.value = summaryLine + "\n\n" + message.value;
+        message.value = line + "\n\n" + message.value;
       }
     }
   }
 
-  if (dropdownBtn && dropdownMenu) {
-    dropdownBtn.addEventListener("click", function () {
-      var expanded = dropdownBtn.getAttribute("aria-expanded") === "true";
-      setDropdownOpen(!expanded);
+  function openPriceTableForPest(key, collapseDropdown) {
+    var item = PEST_SERVICES[key];
+    if (!item) return;
+
+    if (priceTablePanel) {
+      priceTablePanel.hidden = false;
+    }
+
+    if (selectedHeading) {
+      selectedHeading.textContent = item.title + " (" + item.price + ") — Full Price List";
+    }
+
+    pestItems.forEach(function (btn) {
+      btn.classList.toggle("is-selected", btn.getAttribute("data-pest-key") === key);
+    });
+
+    tableRows.forEach(function (row) {
+      row.classList.toggle("is-highlighted", row.getAttribute("data-pest-key") === key);
+    });
+
+    if (estSelect && estSelect.value !== key) estSelect.value = key;
+    if (estPriceEl) estPriceEl.textContent = item.price;
+    if (estNoteEl) estNoteEl.textContent = item.visits + (item.treatment ? " · " + item.treatment : "") + " — " + item.note;
+
+    prefillContactForm(key);
+
+    if (collapseDropdown) {
+      setServicesDropdownOpen(false);
+    }
+  }
+
+  if (servicesBtn && servicesList) {
+    servicesBtn.addEventListener("click", function () {
+      var isOpen = servicesBtn.getAttribute("aria-expanded") === "true";
+      setServicesDropdownOpen(!isOpen);
     });
 
     document.addEventListener("click", function (event) {
-      if (!event.target.closest(".pest-picker__controls")) {
-        setDropdownOpen(false);
+      if (!event.target.closest(".services-dropdown-wrap")) {
+        setServicesDropdownOpen(false);
       }
     });
   }
 
-  optionButtons.forEach(function (btn) {
+  pestItems.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-pest-key");
-      applyPestSelection(key, true);
-      prefillContactForm(key);
+      openPriceTableForPest(key, true);
     });
   });
 
-  if (bookBtn) {
-    bookBtn.addEventListener("click", function () {
-      if (activePestKey) {
-        prefillContactForm(activePestKey);
-      }
+  selectBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-pest-key");
+      openPriceTableForPest(key, false);
+      var contactSection = $("#contact");
+      if (contactSection) contactSection.scrollIntoView({ behavior: "smooth" });
     });
-  }
+  });
 
   if (estSelect) {
     estSelect.addEventListener("change", function () {
-      applyPestSelection(estSelect.value, false);
+      var item = PEST_SERVICES[estSelect.value];
+      if (!item) return;
+      if (estPriceEl) estPriceEl.textContent = item.price;
+      if (estNoteEl) estNoteEl.textContent = item.visits + (item.treatment ? " · " + item.treatment : "") + " — " + item.note;
     });
-    applyPestSelection(estSelect.value, false);
+
+    var initialItem = PEST_SERVICES[estSelect.value];
+    if (initialItem) {
+      if (estPriceEl) estPriceEl.textContent = initialItem.price;
+      if (estNoteEl) estNoteEl.textContent = initialItem.visits + (initialItem.treatment ? " · " + initialItem.treatment : "") + " — " + initialItem.note;
+    }
   }
 
   if (estCta && estSelect) {
