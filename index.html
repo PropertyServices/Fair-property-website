@@ -55,7 +55,24 @@
       <nav class="nav" id="site-nav" aria-label="Main navigation">
         <ul class="nav__list">
           <li><a href="#top">Home</a></li>
-          <li><a href="#services">Services</a></li>
+          <li class="nav-dropdown">
+            <button type="button" class="nav-dropdown__btn" id="nav-services-btn" aria-expanded="false" aria-controls="nav-services-menu">
+              Services ▾
+            </button>
+            <ul class="nav-dropdown__menu" id="nav-services-menu" role="menu" hidden>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-inspection">Bedbug Inspection only</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-single">Bedbug, Single Room</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-two">Bedbug, Two Bedrooms</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-full">Bedbug, Full Property</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="rat">Rat</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="mouse">Mouse</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="wasp">Wasp</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="cockroaches">Cockroaches</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="moth-single">Moth Single Room</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="moth-two">Moth Two Room</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bird-dropping">Bird dropping removal</button></li>
+            </ul>
+          </li>
           <li><a href="#process">How it works</a></li>
           <li><a href="#estimate">Estimate</a></li>
           <li><a href="#questions">Questions</a></li>
@@ -77,11 +94,11 @@
       <div class="wrap hero__grid">
         <div class="hero__copy">
           <h1 id="hero-title">Pest control in London, priced in plain sight.</h1>
-          <p class="hero__lead">Fast, reliable pest control for homeowners, landlords and small businesses. Open Services below to pick a pest and view the full price table immediately, with no hidden call-out fees.</p>
+          <p class="hero__lead">Fast, reliable pest control for homeowners, landlords and small businesses. Click <strong>Services</strong> in the top menu to pick a pest and view the full price table immediately, with no hidden call-out fees.</p>
 
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#services">Browse Services</a>
-            <a class="btn btn--ghost" href="#contact">Get a fixed quote</a>
+            <a class="btn btn--primary" href="#contact">Get a fixed quote</a>
+            <a class="btn btn--ghost" href="#estimate">Estimate a price</a>
             <a class="btn btn--ghost" href="tel:+447578550165">Call Us 24/7</a>
           </div>
 
@@ -101,10 +118,10 @@
               <span>Pest Control</span>
             </div>
             <ul class="receipt__lines">
-              <li class="receipt__row" style="--i:0"><span>Bedbug inspection (1 visit)</span><span>£65.00</span></li>
-              <li class="receipt__row" style="--i:1"><span>Single room bedbug (up to 2 visits)</span><span>£200.00</span></li>
-              <li class="receipt__row" style="--i:2"><span>Two bedrooms bedbug (up to 2 visits)</span><span>£300.00</span></li>
-              <li class="receipt__row" style="--i:3"><span>Full property bedbug (up to 2 visits)</span><span>£380.00</span></li>
+              <li class="receipt__row" style="--i:0"><span>Bedbug inspection (Single visit)</span><span>£65.00</span></li>
+              <li class="receipt__row" style="--i:1"><span>Single room bedbug (Up to 2 visits)</span><span>£200.00</span></li>
+              <li class="receipt__row" style="--i:2"><span>Two bedrooms bedbug (Up to 2 visits)</span><span>£300.00</span></li>
+              <li class="receipt__row" style="--i:3"><span>Full property bedbug (Up to 2 visits)</span><span>£380.00</span></li>
               <li class="receipt__row" style="--i:4"><span>Call-out fee</span><span>£0.00</span></li>
             </ul>
             <p class="receipt__row receipt__total" style="--i:5"><span>Starting from</span><span>£65.00</span></p>
@@ -114,36 +131,15 @@
       </div>
     </section>
 
-    <!-- Services Dropdown & Price Table -->
-    <section class="section" id="services" aria-labelledby="services-title">
+    <!-- Full Pest Control Price Table (opens when a pest is clicked in Services dropdown) -->
+    <section class="section" id="services" aria-labelledby="services-title" hidden>
       <div class="wrap">
         <div class="section__head">
-          <h2 id="services-title">Services</h2>
-          <p>Click <strong>Services</strong> below to open the list of pest services, then click any pest name to open the full price table.</p>
+          <h2 id="services-title">Services — Pest Control Price Table</h2>
+          <p id="selected-pest-summary">Select a service row or click <strong>Select</strong> to pre-fill your quote form.</p>
         </div>
 
-        <div class="services-dropdown-wrap">
-          <button type="button" class="btn btn--primary services-trigger-btn" id="services-dropdown-btn" aria-expanded="false" aria-controls="services-pest-list">
-            Services ▾
-          </button>
-
-          <div class="services-pest-list" id="services-pest-list" role="menu" aria-label="Pest control services" hidden>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-inspection">Bedbug Inspection only</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-single">Bedbug, Single Room</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-two">Bedbug, Two Bedrooms</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-full">Bedbug, Full Property</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="rat">Rat</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="mouse">Mouse</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="wasp">Wasp</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="wasp-plus">Wasp treatment plus(Nest removal accessible ground floor or easy access)</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="cockroaches">Cockroaches</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="moth-single">Moth Single Room</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="moth-full">Moth full property</button>
-            <button type="button" class="pest-service-item" role="menuitem" data-pest-key="bird-dropping">Bird dropping removal</button>
-          </div>
-        </div>
-
-        <div class="price-table-panel" id="pest-price-table-panel" aria-live="polite" hidden>
+        <div class="price-table-panel" id="pest-price-table-panel">
           <div class="price-table-panel__bar">
             <div>
               <p class="price-table-panel__eyebrow">Pest Control Price List</p>
@@ -221,14 +217,6 @@
                   <td></td>
                   <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="wasp">Select</button></td>
                 </tr>
-                <tr data-pest-key="wasp-plus">
-                  <td><strong>Wasp treatment plus(Nest removal accessible ground floor or easy access)</strong></td>
-                  <td>Single Visit</td>
-                  <td>140</td>
-                  <td></td>
-                  <td></td>
-                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="wasp-plus">Select</button></td>
-                </tr>
                 <tr data-pest-key="cockroaches">
                   <td><strong>Cockroaches</strong></td>
                   <td>Up to 2 visits</td>
@@ -239,19 +227,19 @@
                 </tr>
                 <tr data-pest-key="moth-single">
                   <td><strong>Moth Single Room</strong></td>
-                  <td>Up to 2 visit</td>
-                  <td>110.00</td>
+                  <td>Single visit</td>
+                  <td>120.00</td>
                   <td>Hybride</td>
                   <td></td>
                   <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="moth-single">Select</button></td>
                 </tr>
-                <tr data-pest-key="moth-full">
-                  <td><strong>Moth full property</strong></td>
-                  <td>Up to 2 visits</td>
-                  <td>210.00</td>
+                <tr data-pest-key="moth-two">
+                  <td><strong>Moth Two Room</strong></td>
+                  <td>Single visit</td>
+                  <td>180.00</td>
                   <td>Hybride</td>
                   <td></td>
-                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="moth-full">Select</button></td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="moth-two">Select</button></td>
                 </tr>
                 <tr data-pest-key="bird-dropping">
                   <td><strong>Bird dropping removal</strong></td>
@@ -279,7 +267,7 @@
         <ol class="steps">
           <li class="step">
             <h3>Choose your pest service</h3>
-            <p>Open Services, pick a pest name, and review the full price table.</p>
+            <p>Click Services beside Home, pick a pest name, and review the full price table.</p>
           </li>
           <li class="step">
             <h3>Confirm your quote</h3>
@@ -341,10 +329,9 @@
               <option value="rat">Rat (£190.00)</option>
               <option value="mouse">Mouse (£180.00)</option>
               <option value="wasp">Wasp (£100.00)</option>
-              <option value="wasp-plus">Wasp treatment plus (£140)</option>
               <option value="cockroaches">Cockroaches (£160.00)</option>
-              <option value="moth-single">Moth Single Room (£110.00)</option>
-              <option value="moth-full">Moth full property (£210.00)</option>
+              <option value="moth-single">Moth Single Room (£120.00)</option>
+              <option value="moth-two">Moth Two Room (£180.00)</option>
               <option value="bird-dropping">Bird dropping removal (£120.00)</option>
             </select>
           </div>
@@ -367,15 +354,11 @@
         <div class="faq__list">
           <details>
             <summary>How many visits are included in pest treatments?</summary>
-            <p>Single-visit options include one visit (such as Bedbug Inspection only, Wasp, Wasp treatment plus, and Bird dropping removal). Other treatments such as Bedbugs by room/property, Rat, Mouse, Cockroaches, and Moth are listed as up to 2 visits.</p>
+            <p>Single-visit options include one visit (such as Bedbug Inspection only, Wasp, Moth Single Room, Moth Two Room, and Bird dropping removal). Other treatments such as Bedbugs by room/property, Rat, Mouse, and Cockroaches are listed as up to 2 visits.</p>
           </details>
           <details>
             <summary>Do extra charges apply for rats or mice?</summary>
-            <p>Extra charges may apply and will be subject to mutual agreement. The final cost is determined following an assessment of the scope of work required and the warranty period requested.</p>
-          </details>
-          <details>
-            <summary>What is included in Wasp treatment plus?</summary>
-            <p>Wasp treatment plus (£140, Single Visit) covers nest removal where there is accessible ground floor or easy access.</p>
+            <p>Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.</p>
           </details>
           <details>
             <summary>Do you charge a call-out fee?</summary>
@@ -440,10 +423,9 @@
               <option value="Pest control — Rat (£190.00)">Rat (£190.00)</option>
               <option value="Pest control — Mouse (£180.00)">Mouse (£180.00)</option>
               <option value="Pest control — Wasp (£100.00)">Wasp (£100.00)</option>
-              <option value="Pest control — Wasp treatment plus(Nest removal accessible ground floor or easy access) (£140)">Wasp treatment plus(Nest removal accessible ground floor or easy access) (£140)</option>
               <option value="Pest control — Cockroaches (£160.00)">Cockroaches (£160.00)</option>
-              <option value="Pest control — Moth Single Room (£110.00)">Moth Single Room (£110.00)</option>
-              <option value="Pest control — Moth full property (£210.00)">Moth full property (£210.00)</option>
+              <option value="Pest control — Moth Single Room (£120.00)">Moth Single Room (£120.00)</option>
+              <option value="Pest control — Moth Two Room (£180.00)">Moth Two Room (£180.00)</option>
               <option value="Pest control — Bird dropping removal (£120.00)">Bird dropping removal (£120.00)</option>
             </select>
           </div>

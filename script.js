@@ -1,6 +1,6 @@
 /* ==========================================================================
    Fair Property Services Ltd
-   Services Dropdown, Full Pest Price Table & Contact Form
+   Header Services Dropdown, Full Pest Price Table & Contact Form
    ========================================================================== */
 
 (function () {
@@ -27,7 +27,7 @@
       visits: "Up to 2 visits",
       treatment: "Chemical",
       proofing: "NA",
-      note: "Bedbug treatment for a single room (up to 2 visits, Chemical).",
+      note: "Bedbug treatment for a single room (Up to 2 visits, Chemical).",
       formValue: "Pest control — Bedbug, Single Room (£200.00)"
     },
     "bedbug-two": {
@@ -36,7 +36,7 @@
       visits: "Up to 2 visits",
       treatment: "Chemical",
       proofing: "NA",
-      note: "Bedbug treatment for two bedrooms (up to 2 visits, Chemical).",
+      note: "Bedbug treatment for two bedrooms (Up to 2 visits, Chemical).",
       formValue: "Pest control — Bedbug, Two Bedrooms (£300.00)"
     },
     "bedbug-full": {
@@ -45,7 +45,7 @@
       visits: "Up to 2 visits",
       treatment: "Chemical",
       proofing: "NA",
-      note: "Bedbug treatment for a full property (up to 2 visits, Chemical).",
+      note: "Bedbug treatment for a full property (Up to 2 visits, Chemical).",
       formValue: "Pest control — Bedbug, Full Property (£380.00)"
     },
     "rat": {
@@ -75,41 +75,32 @@
       note: "Single visit wasp treatment (Chemical).",
       formValue: "Pest control — Wasp (£100.00)"
     },
-    "wasp-plus": {
-      title: "Wasp treatment plus(Nest removal accessible ground floor or easy access)",
-      price: "£140",
-      visits: "Single Visit",
-      treatment: "",
-      proofing: "",
-      note: "Single Visit wasp treatment plus (Nest removal accessible ground floor or easy access).",
-      formValue: "Pest control — Wasp treatment plus(Nest removal accessible ground floor or easy access) (£140)"
-    },
     "cockroaches": {
       title: "Cockroaches",
       price: "£160.00",
       visits: "Up to 2 visits",
       treatment: "Chemical",
       proofing: "",
-      note: "Cockroach treatment (up to 2 visits, Chemical).",
+      note: "Cockroach treatment (Up to 2 visits, Chemical).",
       formValue: "Pest control — Cockroaches (£160.00)"
     },
     "moth-single": {
       title: "Moth Single Room",
-      price: "£110.00",
-      visits: "Up to 2 visit",
+      price: "£120.00",
+      visits: "Single visit",
       treatment: "Hybride",
       proofing: "",
-      note: "Moth treatment for a single room (up to 2 visit, Hybride).",
-      formValue: "Pest control — Moth Single Room (£110.00)"
+      note: "Moth treatment for a single room (Single visit, Hybride).",
+      formValue: "Pest control — Moth Single Room (£120.00)"
     },
-    "moth-full": {
-      title: "Moth full property",
-      price: "£210.00",
-      visits: "Up to 2 visits",
+    "moth-two": {
+      title: "Moth Two Room",
+      price: "£180.00",
+      visits: "Single visit",
       treatment: "Hybride",
       proofing: "",
-      note: "Moth treatment for a full property (up to 2 visits, Hybride).",
-      formValue: "Pest control — Moth full property (£210.00)"
+      note: "Moth treatment for two rooms (Single visit, Hybride).",
+      formValue: "Pest control — Moth Two Room (£180.00)"
     },
     "bird-dropping": {
       title: "Bird dropping removal",
@@ -163,12 +154,13 @@
     });
   }
 
-  /* Services Dropdown -> Open Full Price Table */
-  var servicesBtn = $("#services-dropdown-btn");
-  var servicesList = $("#services-pest-list");
+  /* Header Services Dropdown -> Open Full Price Table */
+  var navServicesBtn = $("#nav-services-btn");
+  var navServicesMenu = $("#nav-services-menu");
   var pestItems = $$(".pest-service-item");
-  var priceTablePanel = $("#pest-price-table-panel");
+  var servicesSection = $("#services");
   var selectedHeading = $("#selected-pest-heading");
+  var selectedSummary = $("#selected-pest-summary");
   var tableRows = $$("#pest-price-table tbody tr");
   var selectBtns = $$(".row-select-btn");
   var estSelect = $("#est-pest");
@@ -177,9 +169,9 @@
   var estCta = $("#est-cta");
 
   function setServicesDropdownOpen(open) {
-    if (!servicesBtn || !servicesList) return;
-    servicesList.hidden = !open;
-    servicesBtn.setAttribute("aria-expanded", String(open));
+    if (!navServicesBtn || !navServicesMenu) return;
+    navServicesMenu.hidden = !open;
+    navServicesBtn.setAttribute("aria-expanded", String(open));
   }
 
   function prefillContactForm(key) {
@@ -205,16 +197,20 @@
     }
   }
 
-  function openPriceTableForPest(key, collapseDropdown) {
+  function openPriceTableForPest(key, collapseDropdown, scrollToTable) {
     var item = PEST_SERVICES[key];
     if (!item) return;
 
-    if (priceTablePanel) {
-      priceTablePanel.hidden = false;
+    if (servicesSection) {
+      servicesSection.hidden = false;
     }
 
     if (selectedHeading) {
       selectedHeading.textContent = item.title + " (" + item.price + ") — Full Price List";
+    }
+
+    if (selectedSummary) {
+      selectedSummary.textContent = "Showing full pest control prices with " + item.title + " (" + item.price + ", " + item.visits + ") highlighted.";
     }
 
     pestItems.forEach(function (btn) {
@@ -234,16 +230,21 @@
     if (collapseDropdown) {
       setServicesDropdownOpen(false);
     }
+
+    if (scrollToTable && servicesSection) {
+      servicesSection.scrollIntoView({ behavior: "smooth" });
+    }
   }
 
-  if (servicesBtn && servicesList) {
-    servicesBtn.addEventListener("click", function () {
-      var isOpen = servicesBtn.getAttribute("aria-expanded") === "true";
+  if (navServicesBtn && navServicesMenu) {
+    navServicesBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      var isOpen = navServicesBtn.getAttribute("aria-expanded") === "true";
       setServicesDropdownOpen(!isOpen);
     });
 
     document.addEventListener("click", function (event) {
-      if (!event.target.closest(".services-dropdown-wrap")) {
+      if (!event.target.closest(".nav-dropdown")) {
         setServicesDropdownOpen(false);
       }
     });
@@ -252,14 +253,15 @@
   pestItems.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-pest-key");
-      openPriceTableForPest(key, true);
+      openPriceTableForPest(key, true, true);
+      setNav(false);
     });
   });
 
   selectBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-pest-key");
-      openPriceTableForPest(key, false);
+      openPriceTableForPest(key, false, false);
       var contactSection = $("#contact");
       if (contactSection) contactSection.scrollIntoView({ behavior: "smooth" });
     });
