@@ -1,336 +1,258 @@
-/* ==========================================================================
-   Fair Property Services Ltd
-   Header Services Dropdown, Full Pest Price Table & Contact Form
-   ========================================================================== */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy &amp; data protection | Fair Property Services Ltd</title>
+  <meta name="description" content="How Fair Property Services Ltd handles personal information and data protection for pest control enquiries in London.">
+  <meta name="theme-color" content="#f5f7f4">
 
-(function () {
-  "use strict";
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-  var CONFIG = {
-    contactEmail: "fairpropertyservices@gmail.com",
-    formEndpoint: ""
-  };
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
 
-  var PEST_SERVICES = {
-    "bedbug-inspection": {
-      title: "Bedbug Inspection only",
-      price: "£65.00",
-      visits: "Single visit",
-      treatment: "",
-      proofing: "NA",
-      note: "Single visit inspection for bedbugs.",
-      formValue: "Pest control — Bedbug Inspection only (£65.00)"
-    },
-    "bedbug-single": {
-      title: "Bedbug, Single Room",
-      price: "£200.00",
-      visits: "Up to 2 visits",
-      treatment: "Chemical",
-      proofing: "NA",
-      note: "Bedbug treatment for a single room (Up to 2 visits, Chemical).",
-      formValue: "Pest control — Bedbug, Single Room (£200.00)"
-    },
-    "bedbug-two": {
-      title: "Bedbug, Two Bedrooms",
-      price: "£300.00",
-      visits: "Up to 2 visits",
-      treatment: "Chemical",
-      proofing: "NA",
-      note: "Bedbug treatment for two bedrooms (Up to 2 visits, Chemical).",
-      formValue: "Pest control — Bedbug, Two Bedrooms (£300.00)"
-    },
-    "bedbug-full": {
-      title: "Bedbug, Full Property",
-      price: "£380.00",
-      visits: "Up to 2 visits",
-      treatment: "Chemical",
-      proofing: "NA",
-      note: "Bedbug treatment for a full property (Up to 2 visits, Chemical).",
-      formValue: "Pest control — Bedbug, Full Property (£380.00)"
-    },
-    "rat": {
-      title: "Rat",
-      price: "£190.00",
-      visits: "Up to 2 visits",
-      treatment: "Chemical",
-      proofing: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
-      note: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
-      formValue: "Pest control — Rat (£190.00)"
-    },
-    "mouse": {
-      title: "Mouse",
-      price: "£180.00",
-      visits: "Up to 2 visits",
-      treatment: "Chemical",
-      proofing: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
-      note: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
-      formValue: "Pest control — Mouse (£180.00)"
-    },
-    "wasp": {
-      title: "Wasp",
-      price: "£100.00",
-      visits: "Single visit",
-      treatment: "Chemical",
-      proofing: "",
-      note: "Single visit wasp treatment (Chemical).",
-      formValue: "Pest control — Wasp (£100.00)"
-    },
-    "cockroaches": {
-      title: "Cockroaches",
-      price: "£160.00",
-      visits: "Up to 2 visits",
-      treatment: "Chemical",
-      proofing: "",
-      note: "Cockroach treatment (Up to 2 visits, Chemical).",
-      formValue: "Pest control — Cockroaches (£160.00)"
-    },
-    "moth-single": {
-      title: "Moth Single Room",
-      price: "£120.00",
-      visits: "Single visit",
-      treatment: "Hybride",
-      proofing: "",
-      note: "Moth treatment for a single room (Single visit, Hybride).",
-      formValue: "Pest control — Moth Single Room (£120.00)"
-    },
-    "moth-two": {
-      title: "Moth Two Room",
-      price: "£180.00",
-      visits: "Single visit",
-      treatment: "Hybride",
-      proofing: "",
-      note: "Moth treatment for two rooms (Single visit, Hybride).",
-      formValue: "Pest control — Moth Two Room (£180.00)"
-    },
-    "bird-dropping": {
-      title: "Bird dropping removal",
-      price: "£120.00",
-      visits: "Single visit",
-      treatment: "NA",
-      proofing: "",
-      note: "Single visit bird dropping removal.",
-      formValue: "Pest control — Bird dropping removal (£120.00)"
-    }
-  };
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  function $(selector, root) {
-    return (root || document).querySelector(selector);
-  }
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html#top" aria-label="Fair Property Services Ltd, home">
+        <img src="logo.png" alt="Fair Property Services Ltd logo" class="brand__mark">
+        <div class="brand__text">
+          <span class="brand__name">Fair Property Services Ltd</span>
+          <span class="brand__slogan">Expertise You Can Trust</span>
+        </div>
+      </a>
 
-  function $$(selector, root) {
-    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
-  }
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 
-  /* Footer year */
-  var yearEl = $("#year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav__list">
+          <li><a href="index.html#top">Home</a></li>
+          <li class="nav-dropdown">
+            <button type="button" class="nav-dropdown__btn" id="nav-services-btn" aria-expanded="false" aria-controls="nav-services-menu">
+              Services ▾
+            </button>
+            <ul class="nav-dropdown__menu" id="nav-services-menu" role="menu" hidden>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-inspection">Bedbug Inspection only</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-single">Bedbug, Single Room</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-two">Bedbug, Two Bedrooms</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bedbug-full">Bedbug, Full Property</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="rat">Rat</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="mouse">Mouse</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="wasp">Wasp</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="cockroaches">Cockroaches</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="moth-single">Moth Single Room</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="moth-two">Moth Two Room</button></li>
+              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bird-dropping">Bird dropping removal</button></li>
+            </ul>
+          </li>
+          <li><a href="index.html#process">How it works</a></li>
+          <li><a href="index.html#estimate">Estimate</a></li>
+          <li><a href="index.html#questions">Questions</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </nav>
 
-  /* Header scroll border */
-  var header = $(".site-header");
-  function onScroll() {
-    if (header) header.classList.toggle("is-stuck", window.scrollY > 8);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+      <div class="header-actions">
+        <a href="tel:+447578550165" class="btn btn--small btn--ghost">Call Us 24/7</a>
+        <a href="index.html#contact" class="btn btn--small btn--primary">Get a quote</a>
+      </div>
+    </div>
+  </header>
 
-  /* Mobile navigation */
-  var toggle = $(".nav-toggle");
-  var nav = $("#site-nav");
+  <main id="main">
 
-  function setNav(open) {
-    if (!toggle || !nav) return;
-    nav.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Close" : "Menu";
-  }
+    <!-- Full Pest Control Price Table (opens when a pest is clicked in Services dropdown) -->
+    <section class="section" id="services" aria-labelledby="services-title" hidden>
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="services-title">Services — Pest Control Price Table</h2>
+          <p id="selected-pest-summary">Select a service row or click <strong>Select</strong> to go to the quote form.</p>
+        </div>
 
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      setNav(toggle.getAttribute("aria-expanded") !== "true");
-    });
+        <div class="price-table-panel" id="pest-price-table-panel">
+          <div class="price-table-panel__bar">
+            <div>
+              <p class="price-table-panel__eyebrow">Pest Control Price List</p>
+              <h3 id="selected-pest-heading">All Pest Control Prices</h3>
+            </div>
+            <a href="index.html#contact" class="btn btn--small btn--primary" id="table-quote-btn">Get quote for selected</a>
+          </div>
 
-    nav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) setNav(false);
-    });
-  }
+          <div class="table-scroll">
+            <table class="price-table" id="pest-price-table">
+              <thead>
+                <tr>
+                  <th scope="col">Pest</th>
+                  <th scope="col">No of visit</th>
+                  <th scope="col">Price (£)</th>
+                  <th scope="col">Treatment</th>
+                  <th scope="col">Proofing</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-pest-key="bedbug-inspection">
+                  <td><strong>Bedbug Inspection only</strong></td>
+                  <td>Single visit</td>
+                  <td>65.00</td>
+                  <td></td>
+                  <td>NA</td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="bedbug-inspection">Select</button></td>
+                </tr>
+                <tr data-pest-key="bedbug-single">
+                  <td><strong>Bedbug, Single Room</strong></td>
+                  <td>Up to 2 visits</td>
+                  <td>200.00</td>
+                  <td>Chemical</td>
+                  <td>NA</td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="bedbug-single">Select</button></td>
+                </tr>
+                <tr data-pest-key="bedbug-two">
+                  <td><strong>Bedbug, Two Bedrooms</strong></td>
+                  <td>Up to 2 visits</td>
+                  <td>300.00</td>
+                  <td>Chemical</td>
+                  <td>NA</td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="bedbug-two">Select</button></td>
+                </tr>
+                <tr data-pest-key="bedbug-full">
+                  <td><strong>Bedbug, Full Property</strong></td>
+                  <td>Up to 2 visits</td>
+                  <td>380.00</td>
+                  <td>Chemical</td>
+                  <td>NA</td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="bedbug-full">Select</button></td>
+                </tr>
+                <tr data-pest-key="rat">
+                  <td><strong>Rat</strong></td>
+                  <td>Up to 2 visits</td>
+                  <td>190.00</td>
+                  <td>Chemical</td>
+                  <td>Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.</td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="rat">Select</button></td>
+                </tr>
+                <tr data-pest-key="mouse">
+                  <td><strong>Mouse</strong></td>
+                  <td>Up to 2 visits</td>
+                  <td>180.00</td>
+                  <td>Chemical</td>
+                  <td>Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.</td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="mouse">Select</button></td>
+                </tr>
+                <tr data-pest-key="wasp">
+                  <td><strong>Wasp</strong></td>
+                  <td>Single visit</td>
+                  <td>100.00</td>
+                  <td>Chemical</td>
+                  <td></td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="wasp">Select</button></td>
+                </tr>
+                <tr data-pest-key="cockroaches">
+                  <td><strong>Cockroaches</strong></td>
+                  <td>Up to 2 visits</td>
+                  <td>160.00</td>
+                  <td>Chemical</td>
+                  <td></td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="cockroaches">Select</button></td>
+                </tr>
+                <tr data-pest-key="moth-single">
+                  <td><strong>Moth Single Room</strong></td>
+                  <td>Single visit</td>
+                  <td>120.00</td>
+                  <td>Hybride</td>
+                  <td></td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="moth-single">Select</button></td>
+                </tr>
+                <tr data-pest-key="moth-two">
+                  <td><strong>Moth Two Room</strong></td>
+                  <td>Single visit</td>
+                  <td>180.00</td>
+                  <td>Hybride</td>
+                  <td></td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="moth-two">Select</button></td>
+                </tr>
+                <tr data-pest-key="bird-dropping">
+                  <td><strong>Bird dropping removal</strong></td>
+                  <td>Single visit</td>
+                  <td>120.00</td>
+                  <td>NA</td>
+                  <td></td>
+                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="bird-dropping">Select</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  /* Header Services Dropdown -> Open Full Price Table */
-  var navServicesBtn = $("#nav-services-btn");
-  var navServicesMenu = $("#nav-services-menu");
-  var pestItems = $$(".pest-service-item");
-  var servicesSection = $("#services");
-  var selectedHeading = $("#selected-pest-heading");
-  var selectedSummary = $("#selected-pest-summary");
-  var tableRows = $$("#pest-price-table tbody tr");
-  var selectBtns = $$(".row-select-btn");
-  var estSelect = $("#est-pest");
-  var estPriceEl = $("#est-price");
-  var estNoteEl = $("#est-note");
-  var estCta = $("#est-cta");
+    <section class="section">
+      <div class="wrap">
+        <h1>Privacy &amp; data protection</h1>
+        <p>Last updated: 22 September 2026</p>
+        <p><strong>Template notice:</strong> this page is a general-purpose privacy notice, written to reflect UK GDPR and the Data Protection Act 2018. It is not legal advice. Have it checked by a solicitor before you rely on it, and update it whenever what you collect, or who you share it with, changes — for example if you add website analytics, a live chat tool, or a third-party form service.</p>
 
-  function setServicesDropdownOpen(open) {
-    if (!navServicesBtn || !navServicesMenu) return;
-    navServicesMenu.hidden = !open;
-    navServicesBtn.setAttribute("aria-expanded", String(open));
-  }
+        <h2>Who we are</h2>
+        <p>Fair Property Services Ltd ("we", "us", "our") provides pest control services to customers in London and the surrounding area.</p>
+        <p>If you have questions about this notice or how we handle your personal information, email <a href="mailto:fairpropertyservices@gmail.com">fairpropertyservices@gmail.com</a> or call <a href="tel:+447578550165">(+44) (0)7578550165</a>.</p>
 
-  function prefillContactForm(key) {
-    var item = PEST_SERVICES[key];
-    if (!item) return;
+        <h2>What we collect</h2>
+        <p>When you contact us by email, phone, or through the quote form on our website, we may collect:</p>
+        <ul>
+          <li><strong>Contact details:</strong> your name, email address, and phone number.</li>
+          <li><strong>Property and pest details:</strong> the address or postcode where pest control work is needed, property type, and details about the pest issue or service selected.</li>
+          <li><strong>Enquiry and job records:</strong> messages you send us, quotes, visit records, and invoices.</li>
+        </ul>
 
-    var contactService = $("#c-service");
-    var message = $("#c-message");
+        <h2>Why we use it and our lawful basis</h2>
+        <p>Under UK data protection law, we only use your personal information when we have a lawful basis to do so:</p>
+        <ul>
+          <li><strong>To respond to enquiries and provide pest control services:</strong> taking steps at your request before entering a contract, and performing a contract with you (for example, providing a quote, arranging visits, and carrying out agreed pest control work).</li>
+          <li><strong>To run the business safely and fairly:</strong> our legitimate interests in answering questions, keeping accurate records of work done, and protecting people and property.</li>
+          <li><strong>To meet legal obligations:</strong> keeping accounting, tax, and compliance records where the law requires it.</li>
+        </ul>
 
-    if (contactService) {
-      contactService.value = item.formValue;
-    }
+        <h2>Who we share it with</h2>
+        <p>We do not sell your personal information. We only share it where needed to run the service or follow the law, for example with:</p>
+        <ul>
+          <li>Our email, phone, and website hosting providers (such as GitHub and Vercel).</li>
+          <li>Vetted pest control technicians or subcontractors where needed to carry out your booking.</li>
+          <li>Our accountant or legal advisers, or public authorities if we are legally required to disclose information.</li>
+        </ul>
 
-    if (message) {
-      var line = "Selected pest service: " + item.title + " — " + item.price + " (" + item.visits + ").";
-      if (!message.value.trim()) {
-        message.value = line + "\n\n";
-      } else if (message.value.indexOf("Selected pest service:") === 0) {
-        message.value = message.value.replace(/^Selected pest service:[^\n]*(\n\n)?/, line + "\n\n");
-      } else {
-        message.value = line + "\n\n" + message.value;
-      }
-    }
-  }
+        <h2>How long we keep it</h2>
+        <p>We keep enquiry and customer records only for as long as needed for the purpose they were collected—typically up to six years for tax and accounting records after a job or transaction ends, or a shorter period for general enquiries that do not go ahead.</p>
 
-  function openPriceTableForPest(key, collapseDropdown, scrollToTable) {
-    var item = PEST_SERVICES[key];
-    if (!item) return;
+        <h2>Your rights</h2>
+        <p>Under UK data protection law, you have rights over your personal information, including the right to ask for access to it, to have inaccuracies corrected, to ask for deletion in certain circumstances, to restrict or object to certain uses, and to complain to the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+        <p>To exercise any of these rights, email <a href="mailto:fairpropertyservices@gmail.com">fairpropertyservices@gmail.com</a>.</p>
 
-    if (servicesSection) {
-      servicesSection.hidden = false;
-    }
+        <h2>Changes to this notice</h2>
+        <p>We may update this page from time to time. The date at the top shows when it was last revised.</p>
+      </div>
+    </section>
+  </main>
 
-    if (selectedHeading) {
-      selectedHeading.textContent = item.title + " (" + item.price + ") — Full Price List";
-    }
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__brand">Fair Property Services Ltd</p>
+      <p>&copy; <span id="year">2026</span> Fair Property Services Ltd. All rights reserved.</p>
+      <p>
+        <a href="privacy.html">Privacy &amp; data protection</a> &middot;
+        <a href="index.html#top" class="footer-top-link">Home</a>
+      </p>
+    </div>
+  </footer>
 
-    if (selectedSummary) {
-      selectedSummary.textContent = "Showing full pest control prices with " + item.title + " (" + item.price + ", " + item.visits + ") highlighted.";
-    }
+  <a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
 
-    pestItems.forEach(function (btn) {
-      btn.classList.toggle("is-selected", btn.getAttribute("data-pest-key") === key);
-    });
-
-    tableRows.forEach(function (row) {
-      row.classList.toggle("is-highlighted", row.getAttribute("data-pest-key") === key);
-    });
-
-    if (estSelect && estSelect.value !== key) estSelect.value = key;
-    if (estPriceEl) estPriceEl.textContent = item.price;
-    if (estNoteEl) estNoteEl.textContent = item.visits + (item.treatment ? " · " + item.treatment : "") + " — " + item.note;
-
-    prefillContactForm(key);
-
-    if (collapseDropdown) {
-      setServicesDropdownOpen(false);
-    }
-
-    if (scrollToTable && servicesSection) {
-      servicesSection.scrollIntoView({ behavior: "smooth" });
-    }
-  }
-
-  if (navServicesBtn && navServicesMenu) {
-    navServicesBtn.addEventListener("click", function (event) {
-      event.stopPropagation();
-      var isOpen = navServicesBtn.getAttribute("aria-expanded") === "true";
-      setServicesDropdownOpen(!isOpen);
-    });
-
-    document.addEventListener("click", function (event) {
-      if (!event.target.closest(".nav-dropdown")) {
-        setServicesDropdownOpen(false);
-      }
-    });
-  }
-
-  pestItems.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-pest-key");
-      openPriceTableForPest(key, true, true);
-      setNav(false);
-    });
-  });
-
-  selectBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-pest-key");
-      openPriceTableForPest(key, false, false);
-      var contactSection = $("#contact");
-      if (contactSection) contactSection.scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  if (estSelect) {
-    estSelect.addEventListener("change", function () {
-      var item = PEST_SERVICES[estSelect.value];
-      if (!item) return;
-      if (estPriceEl) estPriceEl.textContent = item.price;
-      if (estNoteEl) estNoteEl.textContent = item.visits + (item.treatment ? " · " + item.treatment : "") + " — " + item.note;
-    });
-
-    var initialItem = PEST_SERVICES[estSelect.value];
-    if (initialItem) {
-      if (estPriceEl) estPriceEl.textContent = initialItem.price;
-      if (estNoteEl) estNoteEl.textContent = initialItem.visits + (initialItem.treatment ? " · " + initialItem.treatment : "") + " — " + initialItem.note;
-    }
-  }
-
-  if (estCta && estSelect) {
-    estCta.addEventListener("click", function () {
-      prefillContactForm(estSelect.value);
-    });
-  }
-
-  /* Contact form */
-  var form = $("#contact-form");
-  var status = $("#form-status");
-
-  function setStatus(text, state) {
-    if (!status) return;
-    status.textContent = text;
-    if (state) status.setAttribute("data-state", state);
-    else status.removeAttribute("data-state");
-  }
-
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      setStatus("", null);
-
-      if (!form.reportValidity()) {
-        setStatus("Please complete the highlighted fields.", "error");
-        return;
-      }
-
-      var data = new FormData(form);
-      if (data.get("website")) return;
-
-      var name = String(data.get("name") || "").trim();
-      var email = String(data.get("email") || "").trim();
-      var phone = String(data.get("phone") || "").trim();
-      var service = String(data.get("service") || "").trim();
-      var message = String(data.get("message") || "").trim();
-
-      var subject = "Pest control quote request: " + service;
-      var body =
-        message + "\n\n" +
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n" +
-        (phone ? "Phone: " + phone + "\n" : "");
-
-      window.location.href =
-        "mailto:" + CONFIG.contactEmail +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
-
-      setStatus("Your email app should open with your pest control request ready.", "success");
-    });
-  }
-})();
+  <script src="script.js" defer></script>
+</body>
+</html>
