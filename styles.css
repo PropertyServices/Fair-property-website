@@ -1,6 +1,6 @@
 /* ==========================================================================
    Fair Property Services Ltd
-   Pest Control Layout, Services Dropdown & Price Table
+   Header Dropdown, Buttons, Title Hover & Pest Price Table
    ========================================================================== */
 
 :root {
@@ -13,6 +13,7 @@
   --accent: #195c43;
   --accent-hover: #124532;
   --accent-soft: #e3f0ea;
+  --title-hover: #1f6b4e;
   --radius: 12px;
   --wrap: 1140px;
 }
@@ -71,6 +72,17 @@ h1, h2, h3 {
   line-height: 1.15;
   margin: 0;
   letter-spacing: -0.02em;
+  transition: color 0.18s ease;
+}
+
+h1:hover, h2:hover, h3:hover {
+  color: var(--title-hover);
+}
+
+.section--ink h1:hover,
+.section--ink h2:hover,
+.section--ink h3:hover {
+  color: #9ad8be;
 }
 
 h1 {
@@ -136,7 +148,7 @@ p {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(245, 247, 244, 0.95);
+  background: rgba(245, 247, 244, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid transparent;
 }
@@ -178,6 +190,11 @@ p {
   font-weight: 700;
   font-size: 0.98rem;
   color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+.brand__name:hover {
+  color: var(--title-hover);
 }
 
 .brand__slogan {
@@ -195,16 +212,100 @@ p {
   padding: 0;
 }
 
-.nav__list a {
+.nav__list > li > a {
   text-decoration: none;
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--ink-soft);
   white-space: nowrap;
+  transition: color 0.18s ease;
 }
 
-.nav__list a:hover {
+.nav__list > li > a:hover {
+  color: var(--title-hover);
+}
+
+/* Services Dropdown right beside Home */
+.nav-dropdown {
+  position: relative;
+  list-style: none;
+}
+
+button.nav-dropdown__btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 6px 2px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  line-height: 1.4;
+  transition: color 0.18s ease;
+}
+
+button.nav-dropdown__btn:hover,
+button.nav-dropdown__btn[aria-expanded="true"] {
+  color: var(--title-hover);
+  font-weight: 600;
+}
+
+ul.nav-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 260px;
+  max-height: 380px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 32px rgba(19, 34, 28, 0.14);
+  z-index: 200;
+}
+
+ul.nav-dropdown__menu[hidden] {
+  display: none;
+}
+
+ul.nav-dropdown__menu > li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button.pest-service-item {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
   color: var(--ink);
+  cursor: pointer;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+button.pest-service-item:hover,
+button.pest-service-item.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .header-actions {
@@ -212,6 +313,17 @@ p {
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.header-actions .btn--ghost {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.header-actions .btn--ghost:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .nav-toggle {
@@ -344,52 +456,8 @@ p {
   color: var(--ink-soft);
 }
 
-/* Services Dropdown & Price Table */
-.services-dropdown-wrap {
-  position: relative;
-  max-width: 440px;
-}
-
-.services-trigger-btn {
-  min-width: 210px;
-  justify-content: space-between;
-  padding: 13px 22px;
-  font-size: 1rem;
-}
-
-.services-pest-list {
-  margin-top: 10px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 8px;
-  box-shadow: 0 14px 32px rgba(19, 34, 28, 0.1);
-  display: grid;
-  gap: 4px;
-}
-
-.pest-service-item {
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: 0;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.pest-service-item:hover,
-.pest-service-item.is-selected {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
-}
-
+/* Price Table */
 .price-table-panel {
-  margin-top: 28px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -715,6 +783,12 @@ textarea:focus {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
+  }
+
+  ul.nav-dropdown__menu {
+    position: static;
+    box-shadow: none;
+    margin-top: 8px;
   }
 
   .nav-toggle {
