@@ -41,10 +41,10 @@
     "bedbug-full": {
       title: "Bedbug, Full Property",
       price: "£360.00",
-      visits: "Up to 4 visits",
+      visits: "Up to 3 visits",
       treatment: "Chemical",
       proofing: "NA",
-      note: "Bedbug treatment for a full property (Up to 4 visits, Chemical).",
+      note: "Bedbug treatment for a full property (Up to 3 visits, Chemical).",
       formValue: "Pest control — Bedbug, Full Property (£360.00)"
     },
     "rat": {
