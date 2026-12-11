@@ -1,14 +1,13 @@
 /* ==========================================================================
    Fair Property Services Ltd
-   Header Services Dropdown, Full Pest Price Table & Contact Form
+   Header Services Dropdown, Full Pest Price Table & Email Link Form
    ========================================================================== */
 
 (function () {
   "use strict";
 
   var CONFIG = {
-    contactEmail: "fairpropertyservices@gmail.com",
-    formEndpoint: ""
+    contactEmail: "fairpropertyservices@gmail.com"
   };
 
   var PEST_SERVICES = {
@@ -41,30 +40,30 @@
     },
     "bedbug-full": {
       title: "Bedbug, Full Property",
-      price: "£380.00",
-      visits: "Up to 2 visits",
+      price: "£360.00",
+      visits: "Up to 4 visits",
       treatment: "Chemical",
       proofing: "NA",
-      note: "Bedbug treatment for a full property (Up to 2 visits, Chemical).",
-      formValue: "Pest control — Bedbug, Full Property (£380.00)"
+      note: "Bedbug treatment for a full property (Up to 4 visits, Chemical).",
+      formValue: "Pest control — Bedbug, Full Property (£360.00)"
     },
     "rat": {
       title: "Rat",
-      price: "£190.00",
-      visits: "Up to 2 visits",
-      treatment: "Chemical",
-      proofing: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
-      note: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
-      formValue: "Pest control — Rat (£190.00)"
-    },
-    "mouse": {
-      title: "Mouse",
       price: "£180.00",
       visits: "Up to 2 visits",
       treatment: "Chemical",
       proofing: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
       note: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
-      formValue: "Pest control — Mouse (£180.00)"
+      formValue: "Pest control — Rat (£180.00)"
+    },
+    "mouse": {
+      title: "Mouse",
+      price: "£160.00",
+      visits: "Up to 2 visits",
+      treatment: "Chemical",
+      proofing: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
+      note: "Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.",
+      formValue: "Pest control — Mouse (£160.00)"
     },
     "wasp": {
       title: "Wasp",
@@ -296,7 +295,7 @@
     });
   }
 
-  /* Contact form */
+  /* Contact form — opens user's email app addressed to fairpropertyservices@gmail.com */
   var form = $("#contact-form");
   var status = $("#form-status");
 
