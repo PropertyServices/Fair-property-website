@@ -5,14 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fair Property Services Ltd | Pest Control in London with Fixed Quotes</title>
   <meta name="description" content="Fair Property Services Ltd provides pest control in London for homes, rentals and small offices. Clear prices, inspection options and itemised invoices.">
-  <meta name="theme-color" content="#f5f7f9">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Fair Property Services Ltd | Pest Control">
-  <meta property="og:description" content="Pest control in London, priced in plain sight. Fixed quotes and itemised invoices.">
+  <meta name="theme-color" content="#143c6b">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
@@ -40,6 +35,7 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Top Header Bar (kept as-is) -->
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="#top" aria-label="Fair Property Services Ltd, home">
@@ -68,12 +64,9 @@
               <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="mouse">Mouse</button></li>
               <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="wasp">Wasp</button></li>
               <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="cockroaches">Cockroaches</button></li>
-              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="moth-single">Moth Single Room</button></li>
-              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="moth-two">Moth Two Room</button></li>
-              <li><button type="button" class="pest-service-item" role="menuitem" data-pest-key="bird-dropping">Bird dropping removal</button></li>
             </ul>
           </li>
-          <li><a href="#process">How it works</a></li>
+          <li><a href="#pricing-table">Prices</a></li>
           <li><a href="#estimate">Estimate</a></li>
           <li><a href="#questions">Questions</a></li>
           <li><a href="#contact">Contact Us</a></li>
@@ -87,65 +80,47 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="guide-shell">
+    <div class="wrap guide-layout">
 
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <h1 id="hero-title">Pest control in London, priced in plain sight.</h1>
-          <p class="hero__lead">Fast, reliable pest control for homeowners, landlords and small businesses. Click <strong>Services</strong> in the top menu to pick a pest and view the full price table immediately.</p>
-
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#contact">Get a fixed quote</a>
-            <a class="btn btn--ghost" href="#estimate">Estimate a price</a>
-            <a class="btn btn--ghost" href="tel:+447578550165">Call Us 24/7</a>
-          </div>
-
-          <ul class="hero__facts">
-            <li>Clear upfront pricing</li>
-            <li>Call-out without treatment charges: if you are not sure about the type of pest, you can call for an inspection — inspection charges apply</li>
-            <li>Insured and vetted technicians</li>
-          </ul>
-        </div>
-
-        <figure class="receipt-wrap">
-          <div class="receipt-wrap__block" aria-hidden="true"></div>
-          <div class="receipt">
-            <div class="receipt__head">
-              <strong>Fair Property Services Ltd</strong>
-              <span>Sample Quote — London</span>
-              <span>Pest Control</span>
+      <!-- Left Main Column -->
+      <div class="guide-main">
+        <section class="guide-hero" id="overview">
+          <div class="guide-hero__copy">
+            <p class="eyebrow">London Pest Control Guide</p>
+            <h1>Pest control in London, priced in plain sight.</h1>
+            <p class="lead">Clear treatment prices, visit limits, and inspection terms for homes, rentals, and small offices across London.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#contact">Get a fixed quote</a>
+              <a class="btn btn--ghost" href="#pricing-table">View price table</a>
             </div>
-            <ul class="receipt__lines">
-              <li class="receipt__row" style="--i:0"><span>Bedbug inspection (Single visit)</span><span>£65.00</span></li>
-              <li class="receipt__row" style="--i:1"><span>Single room bedbug (Up to 2 visits)</span><span>£200.00</span></li>
-              <li class="receipt__row" style="--i:2"><span>Two bedrooms bedbug (Up to 2 visits)</span><span>£300.00</span></li>
-              <li class="receipt__row" style="--i:3"><span>Full property bedbug (Up to 3 visits)</span><span>£360.00</span></li>
-            </ul>
-            <p class="receipt__row receipt__total" style="--i:4"><span>Starting from</span><span>£65.00</span></p>
           </div>
-          <figcaption class="receipt-wrap__caption">Transparent pest control prices. Call-out without treatment: inspection charges apply if you are unsure of the pest type.</figcaption>
-        </figure>
-      </div>
-    </section>
+          <figure class="guide-hero__media">
+            <img src="pest-rodents.jpg" alt="Rodents outdoors during a London pest control assessment">
+          </figure>
+        </section>
 
-    <!-- Full Pest Control Price Table (opens when a pest is clicked in Services dropdown) -->
-    <section class="section" id="services" aria-labelledby="services-title" hidden>
-      <div class="wrap">
-        <div class="section__head">
-          <h2 id="services-title">Services — Pest Control Price Table</h2>
-          <p id="selected-pest-summary">Select a service row or click <strong>Select</strong> to pre-fill your quote form.</p>
-        </div>
-
-        <div class="price-table-panel" id="pest-price-table-panel">
-          <div class="price-table-panel__bar">
+        <section class="fast-facts" aria-label="Fast facts">
+          <h2>Fast facts: Fair Property Services Ltd</h2>
+          <dl class="fast-facts__list">
             <div>
-              <p class="price-table-panel__eyebrow">Pest Control Price List</p>
-              <h3 id="selected-pest-heading">All Pest Control Prices</h3>
+              <dt>Starting price</dt>
+              <dd>£65.00 for a single-visit bedbug inspection; treatments start from £100.00 (wasp).</dd>
             </div>
-            <a href="#contact" class="btn btn--small btn--primary" id="table-quote-btn">Get quote for selected</a>
-          </div>
+            <div>
+              <dt>Inspection policy</dt>
+              <dd>Call-out without treatment charges: if you are not sure about the type of pest, you can call for an inspection — inspection charges apply.</dd>
+            </div>
+            <div>
+              <dt>Opening hours</dt>
+              <dd>Monday to Saturday, 8:00 to 18:00 (24/7 phone line for urgent enquiries).</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="guide-section" id="pricing-table">
+          <h2>Pest control prices at a glance</h2>
+          <p>Click <strong>Select</strong> on any row to highlight it, open the estimator, and pre-fill your email quote form.</p>
 
           <div class="table-scroll">
             <table class="price-table" id="pest-price-table">
@@ -164,7 +139,7 @@
                   <td><strong>Bedbug Inspection only</strong></td>
                   <td>Single visit</td>
                   <td>65.00</td>
-                  <td></td>
+                  <td>—</td>
                   <td>NA</td>
                   <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="bedbug-inspection">Select</button></td>
                 </tr>
@@ -213,7 +188,7 @@
                   <td>Single visit</td>
                   <td>100.00</td>
                   <td>Chemical</td>
-                  <td></td>
+                  <td>—</td>
                   <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="wasp">Select</button></td>
                 </tr>
                 <tr data-pest-key="cockroaches">
@@ -221,247 +196,241 @@
                   <td>Up to 2 visits</td>
                   <td>160.00</td>
                   <td>Chemical</td>
-                  <td></td>
+                  <td>—</td>
                   <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="cockroaches">Select</button></td>
-                </tr>
-                <tr data-pest-key="moth-single">
-                  <td><strong>Moth Single Room</strong></td>
-                  <td>Single visit</td>
-                  <td>120.00</td>
-                  <td>Hybride</td>
-                  <td></td>
-                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="moth-single">Select</button></td>
-                </tr>
-                <tr data-pest-key="moth-two">
-                  <td><strong>Moth Two Room</strong></td>
-                  <td>Single visit</td>
-                  <td>180.00</td>
-                  <td>Hybride</td>
-                  <td></td>
-                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="moth-two">Select</button></td>
-                </tr>
-                <tr data-pest-key="bird-dropping">
-                  <td><strong>Bird dropping removal</strong></td>
-                  <td>Single visit</td>
-                  <td>120.00</td>
-                  <td>NA</td>
-                  <td></td>
-                  <td><button type="button" class="btn btn--small btn--ghost row-select-btn" data-pest-key="bird-dropping">Select</button></td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Process -->
-    <section class="section section--mist" id="process" aria-labelledby="process-title">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 id="process-title">How a job works</h2>
-          <p>From choosing your pest service to completing the work, in four steps.</p>
-        </div>
+          <figure class="guide-media">
+            <img src="pest-treatment.jpg" alt="Pest control technician applying targeted baseboard treatment">
+            <figcaption>Targeted treatment plans with clear visit caps before work starts.</figcaption>
+          </figure>
+        </section>
 
-        <ol class="steps">
-          <li class="step">
-            <h3>Choose your pest service</h3>
-            <p>Click Services beside Home, pick a pest name, and review the full price table.</p>
-          </li>
-          <li class="step">
-            <h3>Confirm your quote</h3>
-            <p>Send your property details and we confirm the scope within 24 hours.</p>
-          </li>
-          <li class="step">
-            <h3>Treatment &amp; visits</h3>
-            <p>We carry out the agreed single visit or multi-visit treatment safely.</p>
-          </li>
-          <li class="step">
-            <h3>Clear itemised invoice</h3>
-            <p>You receive a straightforward invoice matching your agreed service.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Promises -->
-    <section class="section section--ink" aria-labelledby="fair-title">
-      <div class="wrap promises">
-        <h2 id="fair-title">What “fair” means here</h2>
-        <ul class="promises__list">
-          <li>
-            <h3>Clear prices upfront</h3>
-            <p>You see the listed price for each pest service before booking.</p>
-          </li>
-          <li>
-            <h3>Call-out without treatment charges</h3>
-            <p>If you are not sure about the type of pest, you can call for an inspection — inspection charges apply.</p>
-          </li>
-          <li>
-            <h3>Clear visit terms</h3>
-            <p>Each option states clearly whether it is a single visit, up to 2 visits, or up to 3 visits.</p>
-          </li>
-          <li>
-            <h3>Agreed extras only</h3>
-            <p>Any additional proofing or extra work is agreed with you first.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Quick Price Lookup -->
-    <section class="section" id="estimate" aria-labelledby="estimate-title">
-      <div class="wrap estimate">
-        <div class="estimate__intro">
-          <h2 id="estimate-title">Quick pest price check</h2>
-          <p>Choose a pest service from the list to check the price and pre-fill your message.</p>
-        </div>
-
-        <form class="estimator" id="estimator" novalidate>
-          <div class="field">
-            <label for="est-pest">Pest service</label>
-            <select id="est-pest" name="pest_service">
-              <option value="bedbug-inspection">Bedbug Inspection only (£65.00)</option>
-              <option value="bedbug-single">Bedbug, Single Room (£200.00)</option>
-              <option value="bedbug-two">Bedbug, Two Bedrooms (£300.00)</option>
-              <option value="bedbug-full">Bedbug, Full Property (£360.00)</option>
-              <option value="rat">Rat (£180.00)</option>
-              <option value="mouse">Mouse (£160.00)</option>
-              <option value="wasp">Wasp (£100.00)</option>
-              <option value="cockroaches">Cockroaches (£160.00)</option>
-              <option value="moth-single">Moth Single Room (£120.00)</option>
-              <option value="moth-two">Moth Two Room (£180.00)</option>
-              <option value="bird-dropping">Bird dropping removal (£120.00)</option>
-            </select>
+        <section class="guide-section" id="rodents">
+          <h2>Rat and mouse control</h2>
+          <p>Rodents enter properties through gaps around pipes, drains, and foundations. Our listed rates are <strong>£180.00</strong> for rats (up to 2 visits) and <strong>£160.00</strong> for mice (up to 2 visits).</p>
+          <div class="callout-tip">
+            <strong>Proofing &amp; warranty note:</strong> Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.
           </div>
+        </section>
 
-          <div class="estimator__result" aria-live="polite">
-            <p class="estimator__label">Listed price</p>
-            <p class="estimator__price" id="est-price">£65.00</p>
-            <p class="estimator__note" id="est-note"></p>
+        <section class="guide-section" id="bedbugs">
+          <h2>Bedbug inspection and treatments</h2>
+          <p>Bedbugs hide along mattress seams, headboards, and skirting. Choose an inspection-only visit (<strong>£65.00</strong>) or a chemical treatment package: Single Room (<strong>£200.00</strong>, up to 2 visits), Two Bedrooms (<strong>£300.00</strong>, up to 2 visits), or Full Property (<strong>£360.00</strong>, up to 3 visits).</p>
+          <figure class="guide-media">
+            <img src="pest-bedbugs.jpg" alt="Inspecting mattress seams for bedbugs">
+            <figcaption>Inspection and room-based chemical packages matched to property size.</figcaption>
+          </figure>
+        </section>
+
+        <section class="guide-section" id="wasps-cockroaches">
+          <h2>Wasp and cockroach treatments</h2>
+          <p>Active wasp nests are priced at <strong>£100.00</strong> (single visit, chemical). Cockroach treatments are <strong>£160.00</strong> (up to 2 visits, chemical).</p>
+          <figure class="guide-media">
+            <img src="pest-wasps.jpg" alt="Wasp nest under exterior brickwork">
+            <figcaption>Exterior nest checks and kitchen/utility treatments booked with clear visit terms.</figcaption>
+          </figure>
+        </section>
+
+        <section class="guide-section" id="cost-factors">
+          <h2>What affects the cost of pest control?</h2>
+          <p>Quotes reflect the practical details of your property rather than a one-size-fits-all rate:</p>
+          <ul>
+            <li><strong>Type of pest:</strong> Active nests, rodents, and multi-room bedbugs require different protocols.</li>
+            <li><strong>Scale of infestation:</strong> Localized activity differs from established multi-room issues.</li>
+            <li><strong>Number of visits needed:</strong> Single-visit vs. up to 2 or up to 3 visits.</li>
+            <li><strong>Size and layout of property:</strong> Room count and access points affect time on site.</li>
+            <li><strong>Proofing &amp; warranty scope:</strong> Any proofing work for rats or mice is assessed and agreed separately.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" id="additional-costs">
+          <h2>Additional costs &amp; what to check in a quote</h2>
+          <ul>
+            <li><strong>Inspection call-outs:</strong> Call-out without treatment charges: if you are not sure about the type of pest, you can call for an inspection — inspection charges apply.</li>
+            <li><strong>Pest proofing:</strong> Sealing entry points or repair work is quoted separately after assessment.</li>
+            <li><strong>Prep &amp; aftercare:</strong> Clearing access, laundry/washing guidance, and re-entry times.</li>
+          </ul>
+          <figure class="guide-media">
+            <img src="pest-interior-spray.jpg" alt="Technician applying interior baseboard pest treatment">
+            <figcaption>Confirm treatment method, visit cap, and proofing terms before work begins.</figcaption>
+          </figure>
+        </section>
+
+        <section class="guide-section" id="duration-proofing">
+          <h2>How long treatment takes &amp; DIY limits</h2>
+          <p>Many jobs are completed within a single appointment, while multi-visit chemical plans space follow-up visits as needed. Light cleaning helps spot signs early, but established rodent, bedbug, cockroach, or wasp issues are safer and more effective with licensed treatment.</p>
+          <div class="checklist-box">
+            <h3>Before-you-book checklist</h3>
+            <ul>
+              <li>Note which rooms or exterior areas show activity.</li>
+              <li>Check whether you need inspection-only (£65.00) or a listed treatment package.</li>
+              <li>Confirm whether proofing/warranty assessment is needed for rats or mice.</li>
+              <li>Keep aftercare and ventilation instructions handy after the visit.</li>
+            </ul>
           </div>
+          <figure class="guide-media">
+            <img src="pest-exterior-garden.jpg" alt="Exterior pest control treatment along a brick wall and patio">
+            <figcaption>Exterior perimeter checks help reduce repeat entry around gardens and drains.</figcaption>
+          </figure>
+        </section>
 
-          <a class="btn btn--primary" id="est-cta" href="#contact">Use this pest in quote form</a>
-        </form>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section section--mist" id="questions" aria-labelledby="faq-title">
-      <div class="wrap faq">
-        <h2 id="faq-title">Common questions</h2>
-        <div class="faq__list">
-          <details>
-            <summary>How many visits are included in pest treatments?</summary>
-            <p>The number of visits varies depending on the type of pest, the size of the property, and the severity of the infestation. Each treatment plan is tailored to the specific situation. Please refer to our standard pricing tables for details of the treatment costs and the number of visits included for each type of pest.</p>
-          </details>
-          <details>
-            <summary>Do extra charges apply for rats or mice?</summary>
-            <p>Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.</p>
-          </details>
-          <details>
-            <summary>What if I am not sure what type of pest I have?</summary>
-            <p>Call-out without treatment charges: if you are not sure about the type of pest, you can call for an inspection — inspection charges apply.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact">
-        <div class="contact__info">
-          <h2 id="contact-title">Book or ask about pest control</h2>
-          <p>Tell us which pest service you need and your property location. We will reply within one working day.</p>
-
-          <dl class="contact__details">
-            <div>
-              <dt>Phone</dt>
-              <dd><a href="tel:+447578550165">(+44) (0)7578550165</a></dd>
-            </div>
-            <div>
-              <dt>WhatsApp</dt>
-              <dd><a href="https://wa.me/447578550165?text=Hello%20Fair%20Property%20Services%20Ltd%2C%20I%20would%20like%20to%20ask%20about%20pest%20control." target="_blank" rel="noopener">Chat on WhatsApp (+44 7578550165)</a></dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd><a href="mailto:fairpropertyservices@gmail.com">fairpropertyservices@gmail.com</a></dd>
-            </div>
-            <div>
-              <dt>Office</dt>
-              <dd>London, United Kingdom</dd>
-            </div>
-            <div>
-              <dt>Opening hours</dt>
-              <dd>Monday to Saturday, 8:00 to 18:00</dd>
-            </div>
-          </dl>
-        </div>
-
-        <form class="form" id="contact-form" novalidate>
-          <div class="field">
-            <label for="c-name">Your name</label>
-            <input id="c-name" name="name" type="text" autocomplete="name" required>
-          </div>
-
-          <div class="field-row">
+        <section class="guide-section" id="estimate">
+          <h2>Quick pest price check</h2>
+          <form class="estimator" id="estimator" novalidate>
             <div class="field">
-              <label for="c-email">Email</label>
-              <input id="c-email" name="email" type="email" autocomplete="email" required>
+              <label for="est-pest">Pest service</label>
+              <select id="est-pest" name="pest_service">
+                <option value="bedbug-inspection">Bedbug Inspection only (£65.00)</option>
+                <option value="bedbug-single">Bedbug, Single Room (£200.00)</option>
+                <option value="bedbug-two">Bedbug, Two Bedrooms (£300.00)</option>
+                <option value="bedbug-full">Bedbug, Full Property (£360.00)</option>
+                <option value="rat">Rat (£180.00)</option>
+                <option value="mouse">Mouse (£160.00)</option>
+                <option value="wasp">Wasp (£100.00)</option>
+                <option value="cockroaches">Cockroaches (£160.00)</option>
+              </select>
             </div>
-            <div class="field">
-              <label for="c-phone">Phone <span class="optional">(optional)</span></label>
-              <input id="c-phone" name="phone" type="tel" autocomplete="tel">
+            <div class="estimator__result" aria-live="polite">
+              <p class="estimator__label">Listed price</p>
+              <p class="estimator__price" id="est-price">£65.00</p>
+              <p class="estimator__note" id="est-note"></p>
             </div>
-          </div>
+            <a class="btn btn--primary" id="est-cta" href="#contact">Use this pest in quote form</a>
+          </form>
+        </section>
 
-          <div class="field">
-            <label for="c-service">Pest control service</label>
-            <select id="c-service" name="service" required>
-              <option value="">Choose a pest control service</option>
-              <option value="Pest control — Bedbug Inspection only (£65.00)">Bedbug Inspection only (£65.00)</option>
-              <option value="Pest control — Bedbug, Single Room (£200.00)">Bedbug, Single Room (£200.00)</option>
-              <option value="Pest control — Bedbug, Two Bedrooms (£300.00)">Bedbug, Two Bedrooms (£300.00)</option>
-              <option value="Pest control — Bedbug, Full Property (£360.00)">Bedbug, Full Property (£360.00)</option>
-              <option value="Pest control — Rat (£180.00)">Rat (£180.00)</option>
-              <option value="Pest control — Mouse (£160.00)">Mouse (£160.00)</option>
-              <option value="Pest control — Wasp (£100.00)">Wasp (£100.00)</option>
-              <option value="Pest control — Cockroaches (£160.00)">Cockroaches (£160.00)</option>
-              <option value="Pest control — Moth Single Room (£120.00)">Moth Single Room (£120.00)</option>
-              <option value="Pest control — Moth Two Room (£180.00)">Moth Two Room (£180.00)</option>
-              <option value="Pest control — Bird dropping removal (£120.00)">Bird dropping removal (£120.00)</option>
-            </select>
+        <section class="guide-section" id="questions">
+          <h2>Common questions</h2>
+          <div class="faq__list">
+            <details open>
+              <summary>How many visits are included in pest treatments?</summary>
+              <p>The number of visits varies depending on the type of pest, the size of the property, and the severity of the infestation. Each treatment plan is tailored to the specific situation. Please refer to our standard pricing tables for details of the treatment costs and the number of visits included for each type of pest.</p>
+            </details>
+            <details>
+              <summary>Do extra charges apply for rats or mice?</summary>
+              <p>Extra charges apply and will be subject to mutual agreement. The final cost will be determined following an assessment of the scope of the work required and the warranty period requested.</p>
+            </details>
+            <details>
+              <summary>What if I am not sure what type of pest I have?</summary>
+              <p>Call-out without treatment charges: if you are not sure about the type of pest, you can call for an inspection — inspection charges apply.</p>
+            </details>
+            <details>
+              <summary>Do I need to wash bedding or surfaces after treatment?</summary>
+              <p>Follow the specific aftercare notes given by your technician for your room and treatment type, including any laundry or ventilation advice.</p>
+            </details>
+            <details>
+              <summary>Is the local council always responsible for pest control?</summary>
+              <p>Coverage varies by borough and property type, so private landlords, homeowners, and businesses frequently book direct specialist visits.</p>
+            </details>
           </div>
+        </section>
 
-          <div class="field">
-            <label for="c-message">Message</label>
-            <textarea id="c-message" name="message" rows="5" required placeholder="Share your postcode, property type, and any helpful details about the pest issue."></textarea>
+        <section class="guide-section" id="contact">
+          <h2>Book or ask about pest control</h2>
+          <div class="contact">
+            <div class="contact__info">
+              <dl class="contact__details">
+                <div>
+                  <dt>Phone</dt>
+                  <dd><a href="tel:+447578550165">(+44) (0)7578550165</a></dd>
+                </div>
+                <div>
+                  <dt>WhatsApp</dt>
+                  <dd><a href="https://wa.me/447578550165?text=Hello%20Fair%20Property%20Services%20Ltd%2C%20I%20would%20like%20to%20ask%20about%20pest%20control." target="_blank" rel="noopener">Chat on WhatsApp (+44 7578550165)</a></dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd><a href="mailto:fairpropertyservices@gmail.com">fairpropertyservices@gmail.com</a></dd>
+                </div>
+                <div>
+                  <dt>Office</dt>
+                  <dd>London, United Kingdom</dd>
+                </div>
+                <div>
+                  <dt>Opening hours</dt>
+                  <dd>Monday to Saturday, 8:00 to 18:00</dd>
+                </div>
+              </dl>
+            </div>
+
+            <form class="form" id="contact-form" novalidate>
+              <div class="field">
+                <label for="c-name">Your name</label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="c-email">Email</label>
+                  <input id="c-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="c-phone">Phone <span class="optional">(optional)</span></label>
+                  <input id="c-phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+              </div>
+              <div class="field">
+                <label for="c-service">Pest control service</label>
+                <select id="c-service" name="service" required>
+                  <option value="">Choose a pest control service</option>
+                  <option value="Pest control — Bedbug Inspection only (£65.00)">Bedbug Inspection only (£65.00)</option>
+                  <option value="Pest control — Bedbug, Single Room (£200.00)">Bedbug, Single Room (£200.00)</option>
+                  <option value="Pest control — Bedbug, Two Bedrooms (£300.00)">Bedbug, Two Bedrooms (£300.00)</option>
+                  <option value="Pest control — Bedbug, Full Property (£360.00)">Bedbug, Full Property (£360.00)</option>
+                  <option value="Pest control — Rat (£180.00)">Rat (£180.00)</option>
+                  <option value="Pest control — Mouse (£160.00)">Mouse (£160.00)</option>
+                  <option value="Pest control — Wasp (£100.00)">Wasp (£100.00)</option>
+                  <option value="Pest control — Cockroaches (£160.00)">Cockroaches (£160.00)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-message">Message</label>
+                <textarea id="c-message" name="message" rows="5" required placeholder="Share your postcode, property type, and any helpful details."></textarea>
+              </div>
+              <div class="hp" aria-hidden="true">
+                <label for="c-website">Website</label>
+                <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <button class="btn btn--primary" type="submit">Send message</button>
+              <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
-
-          <div class="hp" aria-hidden="true">
-            <label for="c-website">Website</label>
-            <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <button class="btn btn--primary" type="submit">Send message</button>
-          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
+        </section>
       </div>
-    </section>
+
+      <!-- Sticky Right Table of Contents -->
+      <aside class="toc-sidebar" aria-label="Table of contents">
+        <div class="toc-card">
+          <p class="toc-title">Table of contents</p>
+          <ul class="toc-list" id="toc-list">
+            <li><a href="#overview" class="toc-link is-active">Overview &amp; hours</a></li>
+            <li><a href="#pricing-table" class="toc-link">Prices at a glance</a></li>
+            <li><a href="#rodents" class="toc-link">Rat &amp; mouse control</a></li>
+            <li><a href="#bedbugs" class="toc-link">Bedbug treatments</a></li>
+            <li><a href="#wasps-cockroaches" class="toc-link">Wasp &amp; cockroaches</a></li>
+            <li><a href="#cost-factors" class="toc-link">What affects cost</a></li>
+            <li><a href="#additional-costs" class="toc-link">Extras &amp; quote checks</a></li>
+            <li><a href="#duration-proofing" class="toc-link">Timing &amp; DIY limits</a></li>
+            <li><a href="#estimate" class="toc-link">Quick price check</a></li>
+            <li><a href="#questions" class="toc-link">Common questions</a></li>
+            <li><a href="#contact" class="toc-link">Book &amp; WhatsApp</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
       <p class="site-footer__brand">Fair Property Services Ltd</p>
       <p>&copy; <span id="year">2026</span> Fair Property Services Ltd. All rights reserved.</p>
-      <p>
-        <a href="privacy.html">Privacy &amp; data protection</a> &middot;
-        <a href="#top" class="footer-top-link">Back to top</a>
-      </p>
+      <p><a href="privacy.html">Privacy &amp; data protection</a> &middot; <a href="#top">Back to top</a></p>
     </div>
   </footer>
-
-  <a href="#top" class="back-to-top" aria-label="Back to top">↑</a>
 
   <script src="script.js" defer></script>
 </body>

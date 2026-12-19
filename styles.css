@@ -835,3 +835,22 @@ textarea:focus {
     grid-template-columns: 1fr;
   }
 }
+
+
+.checklist-box {
+  background: #eef4fa;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1.1rem 1.35rem;
+  margin-top: 1rem;
+}
+
+.checklist-box h3 {
+  margin: 0 0 0.5rem;
+  color: #143c6b;
+}
+
+.checklist-box ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
