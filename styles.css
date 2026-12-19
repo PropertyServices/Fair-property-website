@@ -107,7 +107,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 74px;
+  min-height: 92px;
 }
 
 .brand {
@@ -120,10 +120,12 @@ a {
 }
 
 .brand__mark {
-  width: 44px;
-  height: 44px;
+  width: auto;
+  max-width: 240px;
+  height: 72px;
   object-fit: contain;
   border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
 
 .brand__text {
@@ -860,6 +862,11 @@ tr.is-highlighted {
 }
 
 @media (max-width: 600px) {
+  .brand__mark {
+    height: 54px;
+    max-width: 170px;
+  }
+
   .field-row {
     grid-template-columns: 1fr;
   }
